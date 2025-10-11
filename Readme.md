@@ -18,7 +18,7 @@ This project displays text in a clock format on an SPI display using LVGL and th
     To add the LVGL component in ESP-IDF, use the following command in your project directory:
 
     ```bash
-    idf.py add-dependency "lvgl/lvgl^8.3.0"
+    idf.py add-dependency "lvgl/lvgl^9.2.0"
     ```
 
     Alternatively, add the following to your project's `idf_component.yml`:
@@ -34,7 +34,7 @@ This project displays text in a clock format on an SPI display using LVGL and th
 
 1. Clone this repository:
     ```bash
-    git clone https://github.com/yourusername/Display-Blink.git
+    git clone https://github.com/HackHobby-Lab/P4-ST7789_Display_LVGL.git
     ```
 2. Set up ESP-IDF and required dependencies.
 3. Connect the ST7789 SPI display to your ESP-P4 board.
