@@ -2,6 +2,8 @@
 
 This project displays text in a clock format on an SPI display using LVGL and the ST7789 driver, all running on ESP-IDF for the ESP-P4 microcontroller.
 
+![alt text](demo.jpeg)
+
 ## Features
 
 - Digital clock display using LVGL
