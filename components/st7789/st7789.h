@@ -17,13 +17,28 @@ extern "C"
 #include "driver/gpio.h"
 #include "driver/spi_master.h"
 
-//SPI PIN Map on P4
-#define CONFIG_MOSI_GPIO	30
-#define CONFIG_SCLK_GPIO	28
-#define CONFIG_CS_GPIO		23
-#define CONFIG_DC_GPIO		21
-#define CONFIG_RESET_GPIO	22
-#define CONFIG_BL_GPIO		-1
+/******************************SPI PIN Map on P4 ********************************/
+// #define CONFIG_MOSI_GPIO	30
+// #define CONFIG_SCLK_GPIO	28
+// #define CONFIG_CS_GPIO		23
+// #define CONFIG_DC_GPIO		21
+// #define CONFIG_RESET_GPIO	22
+// #define CONFIG_BL_GPIO		-1
+
+
+/******************************SPI PIN Map on ESP32-S3-DevKit *************************/
+#define CONFIG_MOSI_GPIO	45
+#define CONFIG_SCLK_GPIO	40
+#define CONFIG_CS_GPIO		42
+#define CONFIG_DC_GPIO		41
+#define CONFIG_RESET_GPIO	39
+#define CONFIG_BL_GPIO		5
+#define CONFIG_TP_SDA_GPIO 1
+#define CONFIG_TP_SCL_GPIO 3
+#define CONFIG_TP_INT_GPIO 4
+#define CONFIG_TP_RST_GPIO 2
+
+
 
 typedef enum _disp_spi_send_flag_t {
     DISP_SPI_SEND_QUEUED        = 0x00000000,
@@ -47,7 +62,7 @@ typedef enum _disp_spi_send_flag_t {
 #define ST7789_DC       CONFIG_DC_GPIO
 #define ST7789_RST      CONFIG_RESET_GPIO
 
-#define CONFIG_LV_DISPLAY_ORIENTATION 0 //(landscape)
+#define CONFIG_LV_DISPLAY_ORIENTATION 3 //(landscape)
 
 #define SPI_TRANSACTION_POOL_SIZE 50	/* maximum number of DMA transactions simultaneously in-flight */
 /* DMA Transactions to reserve before queueing additional DMA transactions. A 1/10th seems to be a good balance. Too many (or all) and it will increase latency. */
@@ -67,9 +82,10 @@ typedef enum _disp_spi_send_flag_t {
 #define ST7789_INVERT_COLORS            1//CONFIG_LV_INVERT_COLORS
 // #define LCD_HOR_RES 240
 // #define LCD_VER_RES 320
-#define MY_DISP_HOR_RES	320
-#define MY_DISP_VER_RES 240
-
+// #define MY_DISP_HOR_RES	320
+// #define MY_DISP_VER_RES 240
+#define MY_DISP_HOR_RES	240
+#define MY_DISP_VER_RES 320
 
 #define DISP_BUF_SIZE MY_DISP_HOR_RES * MY_DISP_VER_RES
 #define SPI_BUS_MAX_TRANSFER_SZ (DISP_BUF_SIZE * 2)
